@@ -1,0 +1,9 @@
+// Last updated: 12/4/2026, 7:37:03 PM
+class Solution {
+public:
+    int firstMatchingIndex(string s) {
+        int n = s.length();
+        for (int i = 0; i <= n / 2; i++) if (s[i] == s[n - i - 1]) return i;
+        return -1;
+    }
+};

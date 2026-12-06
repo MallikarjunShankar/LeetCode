@@ -1,14 +1,16 @@
-// Last updated: 06/12/2026, 10:16:23
+// Last updated: 06/12/2026, 10:17:49
 class Solution {
 public:
     int maxProduct(int n) {
-        vector<int> digits;
+        int max1 = 0, max2 = 0;
         while (n > 0) {
-            digits.push_back(n % 10);
+            int d = n % 10;
+            if (d >= max1) {
+                max2 = max1;
+                max1 = d;
+            } else if (d > max2) max2 = d;
             n /= 10;
         }
-        sort(digits.begin(), digits.end());
-        n = digits.size();
-        return digits[n - 1] * digits[n - 2];
+        return max1 * max2;
     }
 };
